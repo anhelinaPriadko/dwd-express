@@ -1,0 +1,14 @@
+services:
+  app:
+    image: anheliina/dwd-express:latest
+    container_name: dwd31-express
+    ports:
+      - "127.0.0.1:8081:8080"
+
+  watchtower:
+    image: nickfedor/watchtower:latest
+    command: ["dwd31-express"]
+    environment:
+      WATCHTOWER_POLL_INTERVAL: "60"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
